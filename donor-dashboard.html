@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Donor dashboard — WasteLess</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body class="page--dashboard">
+    <div class="page-bg" aria-hidden="true">
+      <img src="assets/bg-home.jpg" alt="" loading="lazy" />
+      <div class="page-bg__overlay"></div>
+    </div>
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page shell page--dashboard-main">
+      <section class="dashboard-hero">
+        <div class="dashboard-hero__content">
+          <p class="dashboard-hero__kicker">Donor workspace</p>
+          <h1 class="dashboard-hero__title">Hi, <span id="donorFirstName">there</span></h1>
+          <p class="dashboard-hero__lead">
+            Track your surplus food, review pickup requests, and keep rescue moving — all in one place.
+          </p>
+        </div>
+        <div class="dashboard-hero__actions">
+          <a class="btn btn--primary" href="donate.html">+ New donation</a>
+          <a class="btn btn--secondary" href="index.html">Home</a>
+        </div>
+      </section>
+
+      <section class="dashboard-stats" id="dashboardStats" aria-label="Summary"></section>
+
+      <div class="dashboard-main">
+        <section class="dashboard-section" aria-labelledby="listingsHeading">
+          <div class="dashboard-section__head">
+            <h2 class="dashboard-section__title" id="listingsHeading">My listings</h2>
+            <p class="dashboard-section__meta" id="listingSummary"></p>
+          </div>
+          <div class="listing-grid" id="donationList"></div>
+          <div id="donationEmpty" class="dashboard-empty" hidden>
+            <div class="dashboard-empty__icon" aria-hidden="true">🍽</div>
+            <p class="dashboard-empty__title">No listings yet</p>
+            <p class="dashboard-empty__text">Share your first surplus meal — add a photo, expiry, and pickup details.</p>
+            <a class="btn btn--primary" href="donate.html">Create listing</a>
+          </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="requestsHeading">
+          <div class="dashboard-section__head">
+            <h2 class="dashboard-section__title" id="requestsHeading">Incoming requests</h2>
+            <p class="dashboard-section__meta" id="requestSummary"></p>
+          </div>
+          <div class="request-stack" id="requestMount"></div>
+          <div id="requestEmpty" class="dashboard-empty dashboard-empty--compact" hidden>
+            <div class="dashboard-empty__icon" aria-hidden="true">✓</div>
+            <p class="dashboard-empty__title">No pending requests</p>
+            <p class="dashboard-empty__text">When someone requests your food, you’ll see them here with approve / reject.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="chatbotRoot"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/crypto-hash.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/geo.js"></script>
+    <script src="js/seed-ngos.js"></script>
+    <script src="js/ai-sim.js"></script>
+    <script src="js/waste-predict.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/app-donor-dashboard.js"></script>
+    <script>
+      WFMLayout.injectNav({ active: "donor-dashboard.html", showUser: true });
+      WFMLayout.mountChatbot();
+    </script>
+  </body>
+</html>

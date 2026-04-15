@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WasteLess — Food donation & recovery</title>
+    <link rel="preload" href="assets/bg-home.jpg" as="image" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body class="page--home">
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page shell shell--home">
+      <!-- Home landing: fixed layout + supermarket-style bg (styles: .home-landing in components.css) -->
+      <section class="hero hero--bleed home-landing" id="home-landing" aria-label="Welcome">
+        <div class="hero__media" aria-hidden="true">
+          <img src="assets/bg-home.jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="hero__inner">
+          <div class="hero__grid">
+            <div>
+              <p class="hero-card__badge">Local · Demo app · HTML/CSS/JS</p>
+              <h1 class="page__title" style="font-size: clamp(1.85rem, 4vw, 2.55rem)">
+                Turn <span style="color: var(--color-accent)">surplus</span> into support — not waste.
+              </h1>
+              <p class="page__lead">
+                Post leftover food, match by distance/city, request safely, and coordinate pickup after approval — with expiry alerts and simulated AI helpers.
+              </p>
+              <div class="cta-row">
+                <a class="btn btn--primary" href="register.html">Get started</a>
+                <a class="btn btn--secondary" href="login.html">Sign in</a>
+              </div>
+              <p class="muted" style="margin-top: var(--space-3)">
+                Freshness scoring and waste prediction are <strong>demonstrations only</strong>, not food-safety certification.
+              </p>
+            </div>
+            <div class="hero-card">
+              <h2 class="page__title" style="font-size: 1.15rem">How it works</h2>
+              <ol class="muted" style="padding-left: 1.1rem; margin: 0">
+                <li><strong style="color: var(--color-text)">Donors</strong> upload food details + photo + expiry.</li>
+                <li><strong style="color: var(--color-text)">Consumers</strong> browse and request the nearest items.</li>
+                <li>After <strong style="color: var(--color-text)">approval</strong>, contacts are shared for pickup.</li>
+              </ol>
+              <div class="cta-row" style="margin-top: var(--space-3)">
+                <span class="badge badge--info">Responsive</span>
+                <span class="badge badge--info">LocalStorage</span>
+                <span class="badge badge--info">AI simulation</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-grid" aria-label="Highlights">
+            <div class="feature">
+              <div class="feature__kicker"><span class="feature__icon">⏱</span>Expiry alerts</div>
+              <p>Color badges keep food safety visible; expired items can’t be requested.</p>
+            </div>
+            <div class="feature">
+              <div class="feature__kicker"><span class="feature__icon">📍</span>Location match</div>
+              <p>Sort by Haversine distance when coords exist, otherwise approximate by city.</p>
+            </div>
+            <div class="feature">
+              <div class="feature__kicker"><span class="feature__icon">🤖</span>Simulated AI</div>
+              <p>Demo freshness score from image traits and a waste-risk heuristic from context.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <p class="footer-note">
+        This is a client-side demo: data can be viewed or edited via browser dev tools. Use a backend and proper auth for production.
+      </p>
+    </main>
+    <div id="chatbotRoot"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/crypto-hash.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/geo.js"></script>
+    <script src="js/seed-ngos.js"></script>
+    <script src="js/ai-sim.js"></script>
+    <script src="js/waste-predict.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/layout.js"></script>
+    <script>
+      WFMLayout.injectNav({ active: "index.html", showUser: true });
+      WFMLayout.mountChatbot();
+    </script>
+  </body>
+</html>

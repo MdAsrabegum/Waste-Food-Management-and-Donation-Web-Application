@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browse food — WasteLess</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page shell">
+      <h1 class="page__title">Available near you</h1>
+      <p class="page__lead">Filter by category, sort by distance when coordinates exist, and request what you need.</p>
+
+      <div class="toolbar">
+        <button type="button" class="btn btn--secondary" id="btnMyLoc">Update my location</button>
+        <label class="muted" style="display: flex; align-items: center; gap: 0.5rem">
+          Category
+          <select id="filterCat">
+            <option value="">All</option>
+            <option value="cooked">Cooked</option>
+            <option value="packaged">Packaged</option>
+            <option value="produce">Produce</option>
+            <option value="bakery">Bakery</option>
+            <option value="dairy">Dairy</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label class="muted" style="display: flex; align-items: center; gap: 0.5rem">
+          Sort
+          <select id="sortBy">
+            <option value="expiry">Soonest expiry</option>
+            <option value="distance">Nearest (if known)</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted" id="locHint"></p>
+
+      <div class="split split--2" style="margin-top: var(--space-3)">
+        <div>
+          <div id="listMount" class="card-grid"></div>
+          <div id="emptyState" class="empty" hidden>No listings match your filters.</div>
+        </div>
+        <aside class="panel" id="ngoPanel">
+          <h2 class="panel__title">Suggested NGOs (demo data)</h2>
+          <p class="muted" style="margin-top: 0; font-size: 0.9rem">Nearest partners based on your city or coordinates.</p>
+          <div class="ngo-list" id="ngoList"></div>
+        </aside>
+      </div>
+    </main>
+    <div id="chatbotRoot"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/crypto-hash.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/geo.js"></script>
+    <script src="js/seed-ngos.js"></script>
+    <script src="js/ai-sim.js"></script>
+    <script src="js/waste-predict.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/app-browse.js"></script>
+    <script>
+      WFMLayout.injectNav({ active: "browse.html", showUser: true });
+      WFMLayout.mountChatbot();
+    </script>
+  </body>
+</html>

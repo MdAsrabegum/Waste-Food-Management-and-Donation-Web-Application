@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register — WasteLess</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page shell">
+      <h1 class="page__title">Create your account</h1>
+      <p class="page__lead">Choose <strong>donor</strong> to list food, or <strong>consumer</strong> to request items.</p>
+
+      <form class="form" id="regForm" novalidate>
+        <p class="form__error" id="regErr" hidden></p>
+        <label>
+          Role
+          <select name="role" id="role" required>
+            <option value="donor">Donor</option>
+            <option value="consumer">Consumer</option>
+          </select>
+        </label>
+        <label>
+          Full name
+          <input name="name" id="name" type="text" required autocomplete="name" />
+        </label>
+        <label>
+          Email
+          <input name="email" id="email" type="email" required autocomplete="email" />
+        </label>
+        <label>
+          Phone
+          <input name="phone" id="phone" type="tel" required autocomplete="tel" />
+        </label>
+        <label>
+          City (for matching)
+          <input name="city" id="city" type="text" placeholder="e.g. Bengaluru" autocomplete="address-level2" />
+        </label>
+        <p class="muted" style="margin: 0">Optional: save approximate coordinates for distance sorting.</p>
+        <div class="cta-row">
+          <button type="button" class="btn btn--secondary" id="btnGeo">Use my location</button>
+        </div>
+        <input type="hidden" name="lat" id="lat" />
+        <input type="hidden" name="lng" id="lng" />
+        <label>
+          Password
+          <input name="password" id="password" type="password" required minlength="6" autocomplete="new-password" />
+        </label>
+        <button type="submit" class="btn btn--primary" id="btnSubmit">Register</button>
+        <p class="muted">Already have an account? <a href="login.html">Sign in</a></p>
+      </form>
+    </main>
+    <div id="chatbotRoot"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/crypto-hash.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/geo.js"></script>
+    <script src="js/seed-ngos.js"></script>
+    <script src="js/ai-sim.js"></script>
+    <script src="js/waste-predict.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/register.js"></script>
+    <script>
+      WFMLayout.injectNav({ active: "register.html", showUser: true });
+      WFMLayout.mountChatbot();
+    </script>
+  </body>
+</html>

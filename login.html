@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in — WasteLess</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page shell">
+      <h1 class="page__title">Sign in</h1>
+      <p class="page__lead">Use the email and password you registered with.</p>
+
+      <form class="form" id="loginForm" novalidate>
+        <p class="form__error" id="loginErr" hidden></p>
+        <label>
+          Email
+          <input name="email" id="email" type="email" required autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input name="password" id="password" type="password" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn--primary">Sign in</button>
+        <p class="muted">No account? <a href="register.html">Register</a></p>
+      </form>
+    </main>
+    <div id="chatbotRoot"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/crypto-hash.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/geo.js"></script>
+    <script src="js/seed-ngos.js"></script>
+    <script src="js/ai-sim.js"></script>
+    <script src="js/waste-predict.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/login.js"></script>
+    <script>
+      WFMLayout.injectNav({ active: "login.html", showUser: true });
+      WFMLayout.mountChatbot();
+    </script>
+  </body>
+</html>

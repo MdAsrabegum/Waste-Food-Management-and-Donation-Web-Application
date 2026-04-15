@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Donate food — WasteLess</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page shell">
+      <h1 class="page__title">Donate surplus food</h1>
+      <p class="page__lead">Add details and a photo. Freshness and waste scores are <strong>simulated demos</strong>.</p>
+
+      <div class="split split--2">
+        <form class="form" id="donateForm" novalidate>
+          <p class="form__error" id="donateErr" hidden></p>
+          <label>
+            Title
+            <input name="title" id="title" required maxlength="120" placeholder="e.g. Veg meals from event" />
+          </label>
+          <label>
+            Description
+            <textarea name="description" id="description" placeholder="Allergens, packaging, pickup notes…"></textarea>
+          </label>
+          <label>
+            Category
+            <select name="category" id="category">
+              <option value="cooked">Cooked meals</option>
+              <option value="packaged">Packaged</option>
+              <option value="produce">Produce</option>
+              <option value="bakery">Bakery</option>
+              <option value="dairy">Dairy</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2)">
+            <label>
+              Quantity
+              <input name="quantity" id="quantity" type="number" min="0" step="0.01" required />
+            </label>
+            <label>
+              Unit
+              <select name="unit" id="unit">
+                <option value="kg">kg</option>
+                <option value="servings">servings</option>
+                <option value="boxes">boxes</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Event / context
+            <select name="eventTag" id="eventTag">
+              <option value="">—</option>
+              <option value="home">Home</option>
+              <option value="wedding">Wedding</option>
+              <option value="festival">Festival</option>
+              <option value="restaurant">Restaurant surplus</option>
+              <option value="catering">Catering</option>
+              <option value="office">Office</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>
+            Expiry date &amp; time
+            <input name="expiryAt" id="expiryAt" type="datetime-local" required />
+          </label>
+          <label>
+            Pickup address
+            <input name="pickupAddress" id="pickupAddress" placeholder="Area, landmark" />
+          </label>
+          <p class="muted" style="margin: 0">Pickup coordinates help consumers sort by distance.</p>
+          <div class="cta-row">
+            <button type="button" class="btn btn--secondary" id="btnPickupGeo">Use my location as pickup</button>
+          </div>
+          <input type="hidden" name="pickupLat" id="pickupLat" />
+          <input type="hidden" name="pickupLng" id="pickupLng" />
+          <label>
+            Photo (optional but recommended)
+            <input name="image" id="image" type="file" accept="image/*" />
+          </label>
+          <p class="muted" id="freshnessNote" style="margin: 0"></p>
+          <p class="muted" id="wasteNote" style="margin: 0"></p>
+          <button type="submit" class="btn btn--primary" id="btnPublish">Publish listing</button>
+          <p class="form__success" id="donateOk" hidden></p>
+        </form>
+        <aside class="panel">
+          <h2 class="panel__title">Preview</h2>
+          <div id="previewBox" class="muted">Select an image to see a thumbnail. Simulated freshness appears after analysis.</div>
+        </aside>
+      </div>
+    </main>
+    <div id="chatbotRoot"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/crypto-hash.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/geo.js"></script>
+    <script src="js/seed-ngos.js"></script>
+    <script src="js/ai-sim.js"></script>
+    <script src="js/waste-predict.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/app-donate.js"></script>
+    <script>
+      WFMLayout.injectNav({ active: "donate.html", showUser: true });
+      WFMLayout.mountChatbot();
+    </script>
+  </body>
+</html>

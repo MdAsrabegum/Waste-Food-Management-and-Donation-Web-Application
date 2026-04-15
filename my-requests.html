@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My requests — WasteLess</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page shell">
+      <h1 class="page__title">My requests</h1>
+      <p class="page__lead">After <strong>approval</strong>, donor contact details appear below for coordination.</p>
+
+      <div id="reqMount"></div>
+      <div id="reqEmpty" class="empty" hidden>You have not requested any food yet. Browse listings to get started.</div>
+
+      <p class="footer-note">Contacts are shown only after approval (demo privacy rule).</p>
+    </main>
+    <div id="chatbotRoot"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/crypto-hash.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/geo.js"></script>
+    <script src="js/seed-ngos.js"></script>
+    <script src="js/ai-sim.js"></script>
+    <script src="js/waste-predict.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/app-my-requests.js"></script>
+    <script>
+      WFMLayout.injectNav({ active: "my-requests.html", showUser: true });
+      WFMLayout.mountChatbot();
+    </script>
+  </body>
+</html>
